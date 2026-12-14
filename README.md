@@ -15,3 +15,6 @@ A one-file study app for MB-330 (Dynamics 365 Supply Chain Management Functional
 ## Edit the content
 All content is in the `<script>` block: `DOMAINS`, `CARDS`, `QUESTIONS`, `LABS`.
 Topics follow Microsoft's MB-330 skills outline (Oct 21, 2026). Explanations and questions were written by Claude from general knowledge, not copied from Microsoft or real exams. Cards marked "check this" should be verified on Microsoft Learn first.
+
+## Exam topic checklist
+`docs/mb330-study-topics.md` is the full MB-330 topic list (Microsoft's skills outline as of Oct 21, 2026, broken into study points). The ops console shows the same list at `ops-console/index.html#topics` ("Exam topics" in the sidebar), with a tick box per topic saved alongside the rest of your progress. The list data lives in the `TOPICS` constant in `ops-console/index.html`.
