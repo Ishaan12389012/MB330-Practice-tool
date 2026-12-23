@@ -27791,9 +27791,9 @@ const QAREA={
   "1.2.2":1,"1.2.3":1,"1.2.4":1,"1.2.5":1,"1.2.6":4,"1.2.7":4,"1.2.7#4":2,"1.2.8":1,"1.2.9":1,"1.2.10":1,"1.2.11":3,"1.2.11#3":2,"1.2.12":3,
   "1.3.2":4,"1.3.3":4,"1.3.3#5":2,"1.3.4":4,"1.3.4#1":3,"1.3.4#4":3,"1.3.4#5":3,"1.3.5":4,"1.3.6":1,
   "1.4":3,"1.4.3":1,"1.4.5#1":1,"1.5":3,"1.5.4":1,"1.6.1":1,"1.7":1,
-  "2":0,"2.1.3#2":5,"2.1.3#4":5,"2.1.3#5":5,"2.2.5":5,"2.3.7":1,"3":4,"3.1.6":1,"3.3.4":1,"4":4,"5":0,
+  "2":0,"2.1.3#2":5,"2.1.3#4":5,"2.1.3#5":5,"2.2.5":5,"2.5.1":1,"2.3.7":1,"3":4,"3.1.6":1,"3.3.4":1,"4":4,"5":0,
   "6":3,"6.4":2,"6.5.1":1,"6.5.4":0,"6.5.5":0,"6.5.6":0,"6.5.9":0,"6.5.12":1,
-  "7":2,"8":2,"9":3,"10":0,"10.1.8":3,"10.1.10":3,"11":4,"12":5,"12.3":0};
+  "7":2,"8":2,"9":3,"10":0,"10.1.2":3,"10.1.8":3,"10.1.10":3,"11":4,"12":5,"12.3":0};
 const AREA=Object.fromEntries(TOPICS.areas.map(a=>[a.n,a]));
 QS.forEach(q=>{if(q.area)return;const m=q.u.mod,c=m.courses[0],ci=c.n+1,mi=ci+"."+(c.mods.indexOf(m)+1),ui=mi+"."+(m.units.indexOf(q.u)+1);
   q.area=[ui+"#"+q.u.qs.indexOf(q),ui,mi,String(ci)].map(k=>QAREA[k]).find(v=>v!=null)||0});
@@ -27801,13 +27801,13 @@ QS.forEach(q=>{if(q.area)return;const m=q.u.mod,c=m.courses[0],ci=c.n+1,mi=ci+".
 // so the data has to stay where it is. To bring one back, take it off this list or give it an area in QAREA.
 const OFFQ=[
   49,[597,601],569,608, // transaction consolidation, pallet transports, formula versions
-  116,[982,986],119,[1002,1006],120,[1007,1011],121,1012,1013,1015,1016,122,1017,1018,1020,123,1022,130,[1062,1066], // catch weight, telemetry, setup wizards, equipment interface
-  [136,140],[1102,1126],141,1130,1131,143,1138,1140,1141,[1142,1146], // warehouse work for production orders
+  119,[1002,1006],120,[1007,1011],121,1012,1013,1015,1016,122,1017,1018,1020,123,1022,130,[1062,1066], // telemetry, setup wizards, equipment interface
+  [136,139],[1102,1121],141,1130,1131,143,1138,1140,1141,[1142,1146], // warehouse work for production orders
   165,1303,1304,1306,1332,1336, // vendor onboarding advice, number sequences
   184,185,186,189,[1417,1429],[1440,1444], // trade allowances, brokerage, royalties, service management
   195,1483,1485,1486,201,[1518,1522], // intercompany ledger accounts and centralized payments
   211,[1578,1582],1575, // Dynamics 365 Guides and IoT sensors
-  304,[2149,2153],305,2154,2155,2157,2158,308,[2169,2173],320,[2229,2233], // planning engine migration and install, resource capabilities, canceling jobs
+  308,[2169,2173], // resource capabilities
   447,448,532,533,997,1097,1098,1099,1445,1511,1512,1543,1545,1598,1599,1600,1603,1628,1629,1689,1690,1691,1694,1695,1779,1781,1794,1795,1844,1845,1846, // details of one lab
   1312,1317,1658,1668 // exact repeats of another question
 ];
