@@ -620,6 +620,15 @@ body.hx a.hx-btn{color:var(--hx-ink);text-decoration:none}body.hx a.hx-btn--prim
 .hx-qs__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.hx-qs__track::-webkit-scrollbar{display:none}
 .hx-qs__slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding:0 2px}.hx-qs__slide .hx-question{margin:0}
 .hx-qs__prev:disabled,.hx-qs__next:disabled{opacity:.35;cursor:default}
+.hx-tp{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.hx-tp__col{position:sticky;top:76px;display:grid;gap:8px}.hx-tp__head{font-weight:700;margin:0}
+body.hx a.hx-tp__item{display:block;padding:10px 12px;border:1px solid var(--hx-line);border-radius:var(--hx-radius);background:var(--hx-panel);color:var(--hx-ink);text-decoration:none;font-size:14px}
+body.hx a.hx-tp__item:hover,body.hx a.hx-tp__item.is-active{border-color:var(--hx-green)}
+.hx-tp__item b{display:block;margin-bottom:6px;line-height:1.35}.hx-tp__meta{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12.5px;color:var(--hx-muted)}
+.hx-tp__note{margin:0;font-size:12.5px;color:var(--hx-muted)}.hx-tp__nav{margin:14px 0}.hx-tp__nav [data-next]{margin-left:auto}
+.hx-tp__main>.hx-section-title:first-child{margin-top:0!important}
+@media (max-width:1100px){.hx-tp{grid-template-columns:minmax(0,1fr)}.hx-tp__col{position:static}#tpCol{order:1}}
+#pq{margin-top:14px}
 .hx-must{margin:12px 0;border:1px solid rgba(159,239,0,.35);border-radius:10px;padding:8px 12px;background:rgba(159,239,0,.05)}.hx-must summary{cursor:pointer;font-weight:600}.hx-must ul{margin:8px 0 0 18px}.hx-must li{margin:4px 0}
 .hx-adv-label{margin:0 0 4px;font-size:13px;opacity:.85}
 .hx-textarea{width:100%;background:#0a1020;color:var(--hx-ink,#dbe4f3);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:10px;font:13px ui-monospace,Menlo,monospace}
@@ -27442,7 +27451,7 @@ RAW.forEach(txt=>{
 const ALLU=Object.values(MODS).flatMap(m=>m.units);
 // ---------- state ----------
 let S={};try{S=JSON.parse(localStorage.getItem("mb330v5")||"{}")}catch(e){}
-function norm(){S.u=S.u||{};S.a=S.a||{};S.t=S.t||{};S.k=S.k||{};S.pts=+S.pts||0}norm();
+function norm(){S.u=S.u||{};S.a=S.a||{};S.t=S.t||{};S.k=S.k||{};S.p=S.p||{};S.pts=+S.pts||0}norm();
 function save(){try{localStorage.setItem("mb330v5",JSON.stringify(S))}catch(e){}topbar()}
 const uDone=u=>!!S.u[u.id];
 const mDone=m=>m.units.every(uDone);
@@ -27461,7 +27470,7 @@ const crumbs=arr=>`<ol class="hx-crumbs">${arr.map((x,i)=>i<arr.length-1?`<li><a
 function side(ci,mid){
   let h=`<div class="hx-tree__label">Navigate</div><ul class="hx-tree">
   <li><a class="hx-tree__item ${location.hash.match(/^#?(home)?$/)?"is-active":""}" href="#home">🏠 Dashboard</a></li>
-  <li><a class="hx-tree__item ${location.hash==="#topics"?"is-active":""}" href="#topics">✅ Exam topics <span class="hx-tree__meta">${tDone()}/${TALL.length}</span></a></li>
+  <li><a class="hx-tree__item ${/^#topics(\/|$)/.test(location.hash)?"is-active":""}" href="#topics">✅ Exam topics <span class="hx-tree__meta">${tDone()}/${TALL.length}</span></a></li>
   <li><a class="hx-tree__item ${location.hash==="#exam"?"is-active":""}" href="#exam">📝 Mock exam <span class="hx-tree__meta">${QS.length}q</span></a></li>
   <li><a class="hx-tree__item ${location.hash==="#save"?"is-active":""}" href="#save">💾 Save data</a></li>
   <li><a class="hx-tree__item ${location.hash==="#settings"?"is-active":""}" href="#settings">🎨 Settings</a></li></ul>
@@ -27660,7 +27669,7 @@ function saveView(msg){
   COURSES.forEach((c,i)=>{h+=`<details><summary>${pad(i+1)} · ${c.icon} ${esc(short(c.title))} (<span data-cp="${i}">${cPct(c)}</span>%)</summary>`;
     c.mods.forEach((m,j)=>{h+=`<div style="margin:8px 0 12px 12px"><div class="hx-row" style="justify-content:space-between"><b style="font-size:14px">${pad(i+1)}.${j+1} ${esc(short(m.title))}</b><span class="hx-row"><button class="hx-btn hx-btn--sm" data-all="${m.id}">Mark all done</button><button class="hx-btn hx-btn--sm hx-btn--ghost" data-clear="${m.id}">Reset</button></span></div>`;
       m.units.forEach(u=>h+=`<label class="hx-check"><input type="checkbox" data-u="${u.id}" ${uDone(u)?"checked":""}> ${esc(u.title)}</label>`);h+=`</div>`});h+=`</details>`});
-  h+=`</div><div class="hx-panelbox"><b>Advanced: raw save data</b><p class="hx-muted" style="font-size:14px">u = finished units, a = answered questions (by number), t = wrong tries, k = ticked exam topics, pts = points, free = free roam. Edit and press Apply.</p><textarea id="raw" rows="10" class="hx-textarea"></textarea><div class="hx-row" style="margin-top:8px"><button class="hx-btn hx-btn--primary" id="apply">Apply</button><button class="hx-btn hx-btn--ghost" id="resetAll">Reset everything</button></div></div></section>`;
+  h+=`</div><div class="hx-panelbox"><b>Advanced: raw save data</b><p class="hx-muted" style="font-size:14px">u = finished units, a = answered questions (by number), t = wrong tries, k = ticked exam topics, p = last topic practice result (1 = right first try), pts = points, free = free roam. Edit and press Apply.</p><textarea id="raw" rows="10" class="hx-textarea"></textarea><div class="hx-row" style="margin-top:8px"><button class="hx-btn hx-btn--primary" id="apply">Apply</button><button class="hx-btn hx-btn--ghost" id="resetAll">Reset everything</button></div></div></section>`;
   $("#main").innerHTML=h;
   $("#code").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#raw").value=JSON.stringify(S);
   const set=(o,t)=>{if(!o||typeof o!=="object")throw 0;S=o;norm();save();saveView(t)};
@@ -27673,7 +27682,7 @@ function saveView(msg){
   $$("[data-u]").forEach(cb=>cb.onchange=()=>{if(cb.checked)S.u[cb.dataset.u]=1;else delete S.u[cb.dataset.u];save();refresh()});
   const refresh=()=>{$$("[data-u]").forEach(cb=>cb.checked=!!S.u[cb.dataset.u]);$$("[data-cp]").forEach(sp=>sp.textContent=cPct(COURSES[+sp.dataset.cp]));$("#pts").value=S.pts;$("#code").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$("#raw").value=JSON.stringify(S)};
   $$("[data-all]").forEach(b=>b.onclick=e=>{e.preventDefault();MODS[b.dataset.all].units.forEach(u=>S.u[u.id]=1);save();refresh();toast("Module marked done")});
-  $$("[data-clear]").forEach(b=>b.onclick=e=>{e.preventDefault();const m=MODS[b.dataset.clear];m.units.forEach(u=>{delete S.u[u.id];u.qs.forEach(q=>{delete S.a[q.i];delete S.t[q.i]})});save();refresh();toast("Module reset")});
+  $$("[data-clear]").forEach(b=>b.onclick=e=>{e.preventDefault();const m=MODS[b.dataset.clear];m.units.forEach(u=>{delete S.u[u.id];u.qs.forEach(q=>{delete S.a[q.i];delete S.t[q.i];delete S.p[q.i]})});save();refresh();toast("Module reset")});
 }
 // ---------- exam topics (skills measured checklist) ----------
 const TALL=TOPICS.areas.flatMap(a=>a.secs.flatMap(s=>s.items.map((it,i)=>({id:s.n+"."+(i+1),it,s,a}))));
@@ -27684,14 +27693,15 @@ function topics(){
   side(-1);
   const p=tPct(TALL),secItems=s=>TALL.filter(x=>x.s===s),areaItems=a=>TALL.filter(x=>x.a===a);
   const byW=TOPICS.areas.slice().sort((x,y)=>parseInt(y.weight)-parseInt(x.weight));
-  let h=`<section class="hx-container hx-container--narrow">${crumbs([["mb-330","#home"],["exam-topics",""]])}
+  let h=`<section class="hx-container">${crumbs([["mb-330","#home"],["exam-topics",""]])}
   <div class="hx-hero"><div class="hx-hero__icon">✅</div><div class="hx-hero__body"><div class="hx-hero__kicker">Skills measured · Oct 21, 2026</div><h1>Exam topic checklist</h1>
   <p>Every bullet of Microsoft's MB-330 skills outline, broken into what you need to explain in your own words. Tick a topic when you can explain it without notes and have done it once in D365. The exam is scenario-based: for each topic know what it is for, where it is configured, and which setting changes the behaviour. Pass mark 700/1000.</p>
   <div class="hx-hero__meta"><span>${TOPICS.areas.length} areas</span><span>${TOPICS.areas.reduce((n,a)=>n+a.secs.length,0)} skill groups</span><span>${TALL.length} topics</span></div>
   <div class="hx-progress-row">${bar(p,"hx-progress--lg")}<b id="tpAll">${p}%</b></div></div></div>
-  <div class="hx-stats">${byW.map(a=>`<a class="hx-stat" href="#topics" data-area="${a.n}"><div class="hx-stat__value">${a.weight}</div><div class="hx-stat__label">${a.n}. ${esc(a.title)} · <span data-ap="${a.n}">${tPct(areaItems(a))}</span>% ticked</div></a>`).join("")}</div>`;
+  <div class="hx-stats">${byW.map(a=>`<a class="hx-stat" href="#topics" data-area="${a.n}"><div class="hx-stat__value">${a.weight}</div><div class="hx-stat__label">${a.n}. ${esc(a.title)} · <span data-ap="${a.n}">${tPct(areaItems(a))}</span>% ticked</div></a>`).join("")}</div>
+  <div class="hx-tp">${topicCol()}<div class="hx-tp__main">`;
   TOPICS.areas.forEach(a=>{
-    h+=`<h2 class="hx-section-title" id="area-${a.n}" style="margin-top:32px">${a.n}. ${esc(a.title)} <span class="hx-tag hx-tag--cyan">${a.weight}</span></h2><p class="hx-muted">${mdl(a.intro)}</p><div class="hx-tasks">`;
+    h+=`<h2 class="hx-section-title" id="area-${a.n}" style="margin-top:32px">${a.n}. ${esc(a.title)} <span class="hx-tag hx-tag--cyan">${a.weight}</span></h2><p class="hx-muted">${mdl(a.intro)}</p><p><a class="hx-btn hx-btn--sm" href="#topics/${a.n}">Answer ${areaQs(a.n).length} questions on this topic →</a></p><div class="hx-tasks">`;
     a.secs.forEach(s=>{const its=secItems(s),d=tDone(its);
       h+=`<details class="hx-task ${d===its.length?"is-done":""}" data-sec="${s.n}"><summary><span class="hx-task__num">${s.n}</span><span class="hx-task__title">${esc(s.title)}</span><span class="hx-tree__meta" data-sc="${s.n}">${d}/${its.length}</span></summary><div class="hx-task__body hx-reading">`;
       its.forEach(x=>h+=`<div class="hx-chunk"><label class="hx-check"><input type="checkbox" data-k="${x.id}" ${S.k[x.id]?"checked":""}> <b>${esc(x.it.t)}</b></label><ul>${x.it.d.map(t=>`<li>${mdl(t)}</li>`).join("")}</ul></div>`);
@@ -27699,7 +27709,7 @@ function topics(){
     h+=`</div>`});
   const [oi,...ol]=TOPICS.order,src=TOPICS.sources;
   h+=`<h2 class="hx-section-title">Suggested study order</h2><div class="hx-panelbox"><p>${mdl(oi)}</p><ol>${ol.map(t=>`<li>${mdl(t)}</li>`).join("")}</ol></div>
-  <h2 class="hx-section-title">Sources</h2><div class="hx-panelbox"><ul>${src.slice(0,-1).map(t=>`<li>${mdl(t)}</li>`).join("")}</ul><p class="hx-muted" style="font-size:14px">${mdl(src[src.length-1])}</p></div></section>`;
+  <h2 class="hx-section-title">Sources</h2><div class="hx-panelbox"><ul>${src.slice(0,-1).map(t=>`<li>${mdl(t)}</li>`).join("")}</ul><p class="hx-muted" style="font-size:14px">${mdl(src[src.length-1])}</p></div></div></div></section>`;
   $("#main").innerHTML=h;
   $$("[data-area]").forEach(el=>el.onclick=e=>{e.preventDefault();const t=document.getElementById("area-"+el.dataset.area);if(t)t.scrollIntoView({behavior:"smooth"})});
   $$("[data-k]").forEach(cb=>cb.onchange=()=>{if(cb.checked)S.k[cb.dataset.k]=1;else delete S.k[cb.dataset.k];save();
@@ -27708,6 +27718,69 @@ function topics(){
     $(`[data-ap="${x.a.n}"]`).textContent=tPct(areaItems(x.a));const tp=tPct(TALL);$("#tpAll").textContent=tp+"%";$(".hx-hero .hx-progress").style.setProperty("--p",tp);
     side(-1)});
   scrollTo(0,0);
+}
+// ---------- topic practice: every question sorted into the five exam areas ----------
+// Exam area for each course ("7"), module ("6.4"), unit ("6.5.1") or single question ("1.3.4#1", counted from 0 in its unit). The most specific entry wins.
+// 0 = not on the MB-330 outline (production control, configurable products, engineering change, credit and collections, DDMRP), so it is left out of topic practice.
+const QAREA={
+  "1":2,"1.1":0,"1.1.2#4":1,"1.1.4":1,"1.1.5":4,"1.1.6":5,"1.1.7":3,"1.1.8":3,"1.1.9":3,"1.1.11":1,"1.1.13":3,"1.1.14":4,"1.1.15":4,
+  "1.2.2":1,"1.2.3":1,"1.2.4":1,"1.2.5":1,"1.2.6":4,"1.2.7":4,"1.2.7#4":2,"1.2.8":1,"1.2.9":1,"1.2.10":1,"1.2.11":3,"1.2.11#3":2,"1.2.12":3,
+  "1.3.2":4,"1.3.3":4,"1.3.3#5":2,"1.3.4":4,"1.3.4#1":3,"1.3.4#4":3,"1.3.4#5":3,"1.3.5":4,"1.3.6":1,
+  "1.4":3,"1.4.3":1,"1.4.5#1":1,"1.5":3,"1.5.4":1,"1.6.1":1,"1.7":1,
+  "2":0,"3":4,"3.1.6":1,"3.3.4":1,"4":4,"5":0,
+  "6":3,"6.4":2,"6.5.1":1,"6.5.4":0,"6.5.5":0,"6.5.6":0,"6.5.9":0,"6.5.12":1,
+  "7":2,"8":2,"9":3,"10":0,"10.1.8":3,"11":4,"12":5,"12.3":0};
+const AREA=Object.fromEntries(TOPICS.areas.map(a=>[a.n,a]));
+QS.forEach(q=>{const m=q.u.mod,c=m.courses[0],ci=c.n+1,mi=ci+"."+(c.mods.indexOf(m)+1),ui=mi+"."+(m.units.indexOf(q.u)+1);
+  q.area=[ui+"#"+q.u.qs.indexOf(q),ui,mi,String(ci)].map(k=>QAREA[k]).find(v=>v!=null)||0});
+const areaQs=n=>QS.filter(q=>q.area===+n);
+const qMissed=q=>S.p[q.i]!=null?!S.p[q.i]:!!S.t[q.i];
+const PFILTER={todo:["Not answered yet",q=>!S.a[q.i]],missed:["Ones I got wrong",qMissed],all:["All questions",()=>true]};
+const PRAC={}; // open question set per area, kept while the page is open
+function topicCol(cur){
+  return `<nav class="hx-tp__col" aria-label="Questions by topic"><p class="hx-tp__head">Questions by topic</p>${TOPICS.areas.map(a=>{const qs=areaQs(a.n),d=qs.filter(q=>S.a[q.i]).length;
+    return `<a class="hx-tp__item ${a.n===cur?"is-active":""}" href="#topics/${a.n}" ${a.n===cur?'aria-current="page"':""}><b>${a.n}. ${esc(a.title)}</b>${bar(Math.round(100*d/qs.length),"hx-progress--sm")}<span class="hx-tp__meta"><span>${d}/${qs.length} answered</span><span>${a.weight}</span></span></a>`}).join("")}
+  <p class="hx-tp__note">${QS.filter(q=>!q.area).length} questions aren't on the exam outline, so they're left out here. They're still in the courses and the mock exam.</p></nav>`;
+}
+function practice(n,filter){
+  side(-1);
+  const a=AREA[n],pool=areaQs(n);
+  if(filter||!PRAC[n]){const f=filter||(pool.some(PFILTER.todo[1])?"todo":"all");PRAC[n]={f,pos:0,res:{},qs:shuffle(pool.filter(PFILTER[f][1])).map(q=>({q,o:shuffle(q.o.map((_,j)=>j)),tries:0}))}}
+  const P=PRAC[n];
+  $("#main").innerHTML=`<section class="hx-container">${crumbs([["mb-330","#home"],["exam-topics","#topics"],[slug(a.title),""]])}
+  <div class="hx-tp"><div id="tpCol">${topicCol(n)}</div><div class="hx-tp__main"><h1>${a.n}. ${esc(a.title)}</h1>
+  <div class="hx-row"><label>Show <select id="pf" class="hx-select">${Object.entries(PFILTER).map(([k,[t,fn]])=>`<option value="${k}" ${k===P.f?"selected":""}>${t} (${pool.filter(fn).length})</option>`).join("")}</select></label><span class="hx-muted" id="pScore"></span></div>
+  <div id="pq"></div></div></div></section>`;
+  $("#pf").onchange=e=>practice(n,e.target.value);
+  const score=()=>{const r=Object.values(P.res);$("#pScore").textContent=r.length?`This round: ${r.filter(Boolean).length} of ${r.length} right first try`:""};
+  const counts=()=>{score();$("#tpCol").innerHTML=topicCol(n);$$("#pf option").forEach(o=>o.textContent=`${PFILTER[o.value][0]} (${pool.filter(PFILTER[o.value][1]).length})`)};
+  const go=i=>{P.pos=i;show();scrollTo(0,0)};
+  function show(){
+    const el=$("#pq"),x=P.qs[P.pos];score();
+    if(!x){const nx=AREA[+n+1];
+      el.innerHTML=(P.qs.length?`<div class="hx-complete">[ end of this set ]</div>`:`<div class="hx-callout"><div>${P.f==="missed"?"No wrong answers to go over in this topic.":"You've answered every question in this topic."}</div></div>`)+
+        `<div class="hx-row hx-tp__nav">${P.qs.length?'<button class="hx-btn" data-prev>← Back</button>':""}<button class="hx-btn" data-f="missed">Go over the ones I got wrong</button><button class="hx-btn" data-f="all">Practise all again</button>${nx?`<a class="hx-btn hx-btn--primary" href="#topics/${nx.n}">Next topic: ${esc(nx.title)} →</a>`:""}</div>`;
+      $$("[data-f]",el).forEach(b=>b.onclick=()=>practice(n,b.dataset.f));const p=$("[data-prev]",el);if(p)p.onclick=()=>go(P.qs.length-1);return}
+    const q=x.q,m=q.u.mod,c=m.courses[0],href=`#m/${c.n}/${m.id}/${m.units.indexOf(q.u)}`;
+    el.innerHTML=`<div class="hx-question"><div class="hx-question__label">Question ${P.pos+1} of ${P.qs.length}</div><div class="hx-question__prompt">${q.q}</div>
+      <div class="hx-options ${x.done?"is-answered":""}">${x.o.map((j,k)=>`<button class="hx-option ${x.done&&j===q.a?"is-correct":""}" data-j="${j}"><span class="hx-option__key">${"ABCD"[k]}</span>${esc(q.o[j])}</button>`).join("")}</div><div class="hx-feedback" aria-live="polite"></div></div>
+      <div class="hx-row hx-tp__nav"><button class="hx-btn" data-prev ${P.pos?"":"disabled"}>← Back</button><button class="hx-btn ${x.done?"hx-btn--primary":""}" data-next>${x.done?"Next question →":"Skip →"}</button></div>`;
+    const group=$(".hx-options",el),fb=$(".hx-feedback",el),next=$("[data-next]",el);
+    const right=pts=>{fb.className="hx-feedback is-correct";fb.innerHTML=`${x.shown?"Answer shown":"Correct"}${pts?" (+"+pts+" pts)":""}. ${esc(q.e)}<div class="hx-src"><a href="${href}">${esc(short(m.title))} › ${esc(q.u.title)}</a></div>`};
+    if(x.done)right(0);
+    $("[data-prev]",el).onclick=()=>go(P.pos-1);next.onclick=()=>go(P.pos+1);
+    const solve=()=>{
+      let pts=0;if(!S.a[q.i]){pts=[10,5,2][S.t[q.i]||0]||0;S.a[q.i]=1;S.pts+=pts}
+      if(!(q.i in P.res)){P.res[q.i]=1;S.p[q.i]=1}
+      x.done=1;save();$$(".hx-option",group).forEach(o=>{o.classList.remove("is-wrong");o.classList.toggle("is-correct",+o.dataset.j===q.a)});
+      group.classList.add("is-answered");right(pts);next.textContent="Next question →";next.classList.add("hx-btn--primary");counts()};
+    group.onclick=e=>{const b=e.target.closest(".hx-option");if(!b||x.done)return;
+      if(+b.dataset.j===q.a)return solve();
+      x.tries++;P.res[q.i]=0;S.p[q.i]=0;if(!S.a[q.i])S.t[q.i]=(S.t[q.i]||0)+1;save();counts();
+      b.classList.add("is-wrong");fb.className="hx-feedback is-wrong";fb.innerHTML=`Not quite. Try another answer, or <a href="#" data-reveal>show the answer</a>.`;
+      $("[data-reveal]",fb).onclick=ev=>{ev.preventDefault();x.shown=1;if(!S.a[q.i])S.t[q.i]=9;solve()}};
+  }
+  show();scrollTo(0,0);
 }
 // ---------- router ----------
 function goTopic(t){const [a,b,c]=(t||"").split(".").map(n=>+n-1);const C=COURSES[a],M=C&&C.mods[b];if(!M||!M.units[c||0])return null;return `#m/${a}/${M.id}/${c||0}`}
@@ -27718,7 +27791,7 @@ function route(){
   if(h[0]==="c")course(+h[1]);
   else if(h[0]==="m")module(+h[1],h[2],h[3]!=null?+h[3]:undefined);
   else if(h[0]==="t"){const g=goTopic(h[1]);if(g)location.replace(g);else home()}
-  else if(h[0]==="exam")exam();else if(h[0]==="topics")topics();else if(h[0]==="settings"){side(-1);HXSettings.render(document.getElementById("main"))}else if(h[0]==="save")saveView();else home();
+  else if(h[0]==="exam")exam();else if(h[0]==="topics"){if(AREA[h[1]])practice(h[1]);else topics()}else if(h[0]==="settings"){side(-1);HXSettings.render(document.getElementById("main"))}else if(h[0]==="save")saveView();else home();
 }
 addEventListener("hashchange",route);route();
 try{HXSettings.mount({page:false})}catch(e){}

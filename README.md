@@ -18,3 +18,6 @@ Topics follow Microsoft's MB-330 skills outline (Oct 21, 2026). Explanations and
 
 ## Exam topic checklist
 `docs/mb330-study-topics.md` is the full MB-330 topic list (Microsoft's skills outline as of Oct 21, 2026, broken into study points). The ops console shows the same list at `ops-console/index.html#topics` ("Exam topics" in the sidebar), with a tick box per topic saved alongside the rest of your progress. The list data lives in the `TOPICS` constant in `ops-console/index.html`.
+
+## Practice by exam topic
+The Exam topics page has a column with the five exam areas. Each one opens its own question practice (`#topics/1` to `#topics/5`). The `QAREA` map in `ops-console/index.html` decides which area a question belongs to, by course, module, unit or single question. Questions mapped to 0 are not on the exam outline and only show in the courses and the mock exam.
